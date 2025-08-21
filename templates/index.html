@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title> Simulaion Chatting </title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <h2> محادثة </h2>
+        <div class="chat-box" id="chatBox">
+            {% for msg in messages %}
+                <div class="message {{ msg.sender }}">
+                    {{ msg.text | e }}
+                </div>
+            {% endfor %}
+        </div>
+        <form method="POST" id="chatForm">
+            <textarea name="message" id="messageInput" placeholder="اكتب رسالتك هنا" required></textarea>
+            <button type="submit">إرسال</button>
+        </form>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById("chatBox");
+        const messageInput = document.getElementById("messageInput");
+        const chatForm = document.getElementById("chatForm");
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        messageInput.addEventListener('input', () => {
+            messageInput.style.height = 'auto';
+            messageInput.style.height = messageInput.scrollHeight + 'px';
+        });
+
+        messageInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatForm.submit();
+            }
+        });
+    </script>
+</body>
+</html>
